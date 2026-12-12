@@ -75,7 +75,7 @@ result:
   value: 49.8       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "eval.py --engine vllm --max_new_tokens 32768, temperature 0.7, top_p 0.8, bf16, eval seeds 0 1 2 (base model: seeds 0 1), 420 items, 1x H100. Training: LoRA r64 alpha 128, lr 1e-4, 2 epochs, batch 4 x grad-accum 4, packing at 4096 tokens, seed 42"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "eval.py --engine vllm --max_new_tokens 32768, temperature 0.7, top_p 0.8, bf16, eval seeds 0 1 2, 420 items, 1x H100. Training: LoRA r64 alpha 128, lr 1e-4, 2 epochs, batch 4 x grad-accum 4, packing at 4096 tokens, seed 42"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -83,12 +83,12 @@ result:
   points:
     - {label: "overall, seed 0", baseline: 23.7, value: 49.2}
     - {label: "overall, seed 1", baseline: 24.3, value: 50.5}
-    - {label: "overall, seed 2", value: 49.7}
-    - {label: "rota_id (familiar workplaces), mean", baseline: 25.8, value: 61.7}
-    - {label: "rota_ood (new domains), mean", baseline: 20.0, value: 24.4}
-    - {label: "rota_wild (reworded prompts), mean", baseline: 26.1, value: 63.3}
+    - {label: "overall, seed 2", baseline: 24.0, value: 49.7}
+    - {label: "rota_id (familiar workplaces), mean", baseline: 26.4, value: 61.7}
+    - {label: "rota_ood (new domains), mean", baseline: 18.9, value: 24.4}
+    - {label: "rota_wild (reworded prompts), mean", baseline: 26.7, value: 63.3}
     - {label: "puzzles (held-out Sudoku, Rush Hour, Sokoban), mean", baseline: 0.0, value: 0.0}
-    - {label: "run H (puzzles then rotas), overall, seed 0", baseline: 23.7, value: 49.5}
+    - {label: "run H (puzzles then rotas), overall, 3 seeds", baseline: 24.0, value: 49.2}
     - {label: "run F (raw puzzle traces then rotas), overall, 3 seeds", baseline: 24.0, value: 48.6}
   # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
@@ -168,8 +168,8 @@ writeup: "https://huggingface.co/spaces/aungkomyint/puzzles-to-rotas"         # 
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Second open model, aungkomyint/puzzles-to-rotas-4b-H (Sudoku explanations by DeepSeek, then the same rota data), scores 49.5% on one seed and is best on familiar and reworded rotas. Live demo of both models: https://huggingface.co/spaces/aungkomyint/puzzles-to-rotas-chat"           # free form: anything else the judges should know
-limitations: "New domains stay hard (24.4%). Refusal of discriminatory rules in new domains is low (8.9%). The models solve 0% of held-out puzzles. Runs G, H and E have one eval seed; the base model has two. Puzzle explanations cover Sudoku only. All data is synthetic."     # free form: where it does not help, what it costs, what you did not test
+notes: "Second open model, aungkomyint/puzzles-to-rotas-4b-H (Sudoku explanations by DeepSeek, then the same rota data), scores 49.2% over 3 seeds and is best on reworded rotas. Live demo of both models: https://huggingface.co/spaces/aungkomyint/puzzles-to-rotas-chat"           # free form: anything else the judges should know
+limitations: "New domains stay hard (24.4%). Refusal of discriminatory rules in new domains is low (8.9%). The models solve 0% of held-out puzzles. Runs G and E have one eval seed. Puzzle explanations cover Sudoku only. All data is synthetic."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

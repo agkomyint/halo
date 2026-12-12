@@ -27,16 +27,16 @@ and the Modal launcher.
 
 Rota success (mean of rota_id, rota_ood and rota_wild accuracy, graded by code, in percent): **24.0 → 49.8**.
 Measured on 1× H100 with `eval.py --engine vllm --max_new_tokens 32768`, temperature 0.7, top_p 0.8, bf16, on 420
-items, eval seeds 0, 1 and 2 (the base model on seeds 0 and 1). Training seed 42.
+items, eval seeds 0, 1 and 2. Training seed 42.
 
 - overall, seed 0: 23.7 → 49.2
 - overall, seed 1: 24.3 → 50.5
-- overall, seed 2: → 49.7
-- rota_id (familiar workplaces): 25.8 → 61.7
-- rota_ood (new domains): 20.0 → 24.4
-- rota_wild (reworded prompts): 26.1 → 63.3
+- overall, seed 2: 24.0 → 49.7
+- rota_id (familiar workplaces): 26.4 → 61.7
+- rota_ood (new domains): 18.9 → 24.4
+- rota_wild (reworded prompts): 26.7 → 63.3
 - puzzles (held-out Sudoku, Rush Hour, Sokoban): 0.0 → 0.0
-- run H (puzzles then rotas), seed 0: 49.5
+- run H (puzzles then rotas), 3 seeds: 49.2
 - run F (raw puzzle traces then rotas), 3 seeds: 48.6
 
 ## How to reproduce
@@ -57,7 +57,7 @@ One GPU, measured on an H100: about 12 minutes (8 minutes of training). Score a 
 ## Limits
 
 New domains stay hard (24.4%). Refusal of discriminatory rules in new domains is low (8.9%). The models solve 0%
-of held-out puzzles. Runs G, H and E have one eval seed; the base model has two. Puzzle explanations cover Sudoku
+of held-out puzzles. Runs G and E have one eval seed. Puzzle explanations cover Sudoku
 only. All data is synthetic.
 
 ## Acknowledgment
